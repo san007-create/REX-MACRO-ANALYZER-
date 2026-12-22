@@ -1,0 +1,29 @@
+.journeyIntro, .journeySection { display: grid; gap: 12px; }
+.journeyHeading, .journeyActions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.journeyNav { display: flex; gap: 8px; flex-wrap: wrap; }
+.journeyNav [aria-current="page"] { border-color: var(--text-accent); color: var(--text-accent); font-weight: 700; }
+.journeyPhoto { width: 76px; height: 76px; object-fit: cover; border-radius: 16px; border: 1px solid var(--briefing-border); }
+.journeyLogoLink { display: inline-flex; }
+.journeyContent { display: grid; gap: 16px; min-width: 0; }
+.journeyMetrics, .journeyFilters { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 10px; }
+.journeyMetric { border: 1px solid var(--border-subtle); background: var(--bg-subtle); border-radius: 10px; padding: 12px; }
+.journeyMetric b, .journeyMetric small { display: block; }
+.journeyMetric b { font-size: 21px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.journeyMetric.positive b { color: var(--status-live-text); }
+.journeyMetric.negative b { color: var(--status-err-text); }
+.journeyTableWrap { width: 100%; overflow-x: auto; }
+.journeyTableWrap .deskTable { white-space: nowrap; }
+.journeyChart { display: block; width: 100%; max-height: 320px; color: var(--text-muted); }
+.journeyDialog { width: min(520px,calc(100% - 24px)); max-height: 90vh; overflow: auto; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-surface); color: var(--text-primary); padding: 20px; }
+.journeyDialog[open] { display: grid; gap: 12px; }
+.journeyDialog::backdrop { background: rgba(0,0,0,.5); }
+.journeyPreview { max-width: 100%; max-height: 320px; object-fit: contain; }
+.journeyPreview[hidden] { display: none; }
+.journeyGallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 10px; }
+.journeyGallery button { display: grid; gap: 6px; text-align: left; }
+.journeyGallery img { width: 100%; height: 100px; object-fit: cover; border-radius: 6px; }
+@media (max-width: 540px) {
+  .journeyMetrics, .journeyFilters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .journeyMetric b { font-size: 17px; }
+  .journeyPhoto { width: 56px; height: 56px; }
+}

@@ -13,6 +13,7 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid
 const assets = new Map([
   ['index.html','text/html'], ['gold.js','text/javascript'], ['gold.css','text/css'],
   ['theme.js','text/javascript'], ['theme.css','text/css'], ['desk.js','text/javascript'], ['desk.css','text/css'],
+  ['journey.js','text/javascript'], ['journey.css','text/css'],
   ['manifest.webmanifest','application/manifest+json'], ['sw.js','text/javascript'],
   ['icon-192.png','image/png'], ['icon-512.png','image/png'], ['apple-touch-icon.png','image/png']
 ]);
@@ -27,6 +28,14 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1:' + port);
     const q = url.searchParams, refresh = q.get('refresh') === '1';
     switch (url.pathname) {
+      case '/api/local-journey': {
+        try {
+          const historyFile = hosted ? path.join(data.root, 'history.json') :
+            path.join(data.root, '.sessiondesk', 'My Journey', 'history.json');
+          const history = await fs.promises.readFile(historyFile, 'utf8');
+          return json(res, {available:true, accounts:JSON.parse(history)});
+        } catch { return json(res, {available:false}); }
+      }
       case '/api/health': return json(res, {app:'Session Desk', backend:'node', version:2, pid:process.pid});
       case '/api/macro': return json(res, await data.macro(refresh));
       case '/api/quotes': return json(res, await data.quotes(refresh));
