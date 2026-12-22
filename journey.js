@@ -42,7 +42,7 @@
   shell.append(subnav);
   function navigation() {
     subnav.replaceChildren();
-    ['Overview','History'].forEach(name=>{
+    ['Overview','History','Posts'].forEach(name=>{
       const b=make('button','',name); b.setAttribute('aria-current',view===name?'page':'false');
       b.onclick=()=>{view=name;currentPage=0;render();}; subnav.append(b);
     });
@@ -159,10 +159,89 @@
     wrap.append(svg,make('p','deskNotice',points[0][0]+' → '+points.at(-1)[0]+' · Final '+signed(running)+' · Range '+usd(min)+' to '+usd(max)));
     return wrap;
   }
+  let postData, postLoad, postQuery = '', postPage = 0, postKind = 'All';
+  const postsPerPage = 12;
+  function renderPosts() {
+    const panel = section('Trading posts', 'Your Instagram trading charts, market notes and reels.');
+    content.append(panel);
+    if (!postData) {
+      panel.append(make('p','deskNotice','Loading posts…'));
+      if (!postLoad) postLoad = fetch('/journey-posts.json').then(r => {
+        if (!r.ok) throw Error('Posts could not be loaded');
+        return r.json();
+      }).then(data => {
+        if (!Array.isArray(data)) throw Error('Invalid posts');
+        postData = data;
+        if (view === 'Posts') render();
+      }).catch(() => {
+        postLoad = null;
+        if (view !== 'Posts') return;
+        panel.replaceChildren(make('h2','','Trading posts'),make('p','deskNotice','Posts could not be loaded.'));
+        const retry = make('button','','Retry'); retry.onclick = () => render(); panel.append(retry);
+      });
+      return;
+    }
+    const controls = make('div','journeyActions');
+    const search = make('input'); search.type = 'search'; search.placeholder = 'Search posts';
+    search.setAttribute('aria-label','Search trading posts'); search.value = postQuery;
+    const kind = make('select'); kind.setAttribute('aria-label','Post type');
+    ['All','Post','Reel'].forEach(value => {
+      const option = make('option','',value); option.value = value; kind.append(option);
+    });
+    kind.value = postKind;
+    controls.append(search,kind); panel.append(controls);
+    const results = make('div','journeyPostResults'); panel.append(results);
+    function draw() {
+      results.replaceChildren();
+      const query = postQuery.trim().toLowerCase();
+      const rows = postData.filter(p => (postKind === 'All' || p.kind === postKind.toLowerCase()) &&
+        (!query || [p.title,p.caption,p.date].join(' ').toLowerCase().includes(query)));
+      const pages = Math.max(1, Math.ceil(rows.length / postsPerPage));
+      postPage = Math.min(postPage,pages-1);
+      const nav = make('div','journeyActions');
+      const prev = make('button','','Previous'), next = make('button','','Next');
+      prev.disabled = postPage === 0; next.disabled = postPage >= pages-1;
+      prev.onclick = () => {postPage--; draw(); panel.scrollIntoView({block:'start'});};
+      next.onclick = () => {postPage++; draw(); panel.scrollIntoView({block:'start'});};
+      nav.append(prev,make('small','',rows.length+' posts · Page '+(postPage+1)+' of '+pages),next);
+      const grid = make('div','journeyPostGrid');
+      rows.slice(postPage*postsPerPage,(postPage+1)*postsPerPage).forEach(p => {
+        const card = make('article','journeyPostCard');
+        const images = Array.isArray(p.images) ? p.images : [];
+        if (images.length) {
+          let index = 0;
+          const img = make('img','journeyPostImage'); img.loading = 'lazy'; img.alt = p.title;
+          const update = () => {img.src = images[index]; count.textContent = (index+1)+' / '+images.length;};
+          const count = make('small');
+          card.append(img);
+          if (images.length > 1) {
+            const pager = make('div','journeyActions');
+            const back = make('button','','‹'), forward = make('button','','›');
+            back.setAttribute('aria-label','Previous image'); forward.setAttribute('aria-label','Next image');
+            back.onclick = () => {index = (index+images.length-1)%images.length; update();};
+            forward.onclick = () => {index = (index+1)%images.length; update();};
+            pager.append(back,count,forward); card.append(pager);
+          }
+          update();
+        }
+        card.append(make('small','journeyPostMeta',p.kind.toUpperCase()+' · '+(p.date || 'Instagram')),
+          make('h3','',p.title),make('p','journeyPostCaption',p.caption || ''));
+        const link = make('a','',p.kind === 'reel' ? 'Watch on Instagram ↗' : 'View original ↗');
+        link.href = p.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link);
+        grid.append(card);
+      });
+      results.append(nav,grid);
+      if (!rows.length) results.append(make('p','deskNotice','No matching posts.'));
+    }
+    search.oninput = () => {postQuery = search.value; postPage = 0; draw();};
+    kind.onchange = () => {postKind = kind.value; postPage = 0; draw();};
+    draw();
+  }
   function render() {
     navigation();
     content.replaceChildren();
     exportButton.disabled = !accounts.length;
+    if (view === 'Posts') { renderPosts(); return; }
     if (!accounts.length) {
       content.append(make('section','panel','Import your FundingPips history.json to explore your trades. The local desktop app loads the collected history automatically.'));
       return;

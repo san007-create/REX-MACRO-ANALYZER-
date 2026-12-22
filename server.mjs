@@ -14,6 +14,7 @@ const assets = new Map([
   ['index.html','text/html'], ['gold.js','text/javascript'], ['gold.css','text/css'],
   ['theme.js','text/javascript'], ['theme.css','text/css'], ['desk.js','text/javascript'], ['desk.css','text/css'],
   ['journey.js','text/javascript'], ['journey.css','text/css'],
+  ['journey-posts.json','application/json'],
   ['manifest.webmanifest','application/manifest+json'], ['sw.js','text/javascript'],
   ['icon-192.png','image/png'], ['icon-512.png','image/png'], ['apple-touch-icon.png','image/png']
 ]);
