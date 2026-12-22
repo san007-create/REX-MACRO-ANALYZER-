@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Session Desk",
-  "short_name": "Session Desk",
+  "name": "Rex Analyzer",
+  "short_name": "Rex Analyzer",
   "description": "Gold market briefing and trading session planner",
   "start_url": "/",
   "scope": "/",

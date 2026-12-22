@@ -560,7 +560,7 @@
   });
   $('copyBrief').onclick = async () => {
     const b = brief();
-    const text = ['SESSION DESK · ' + ist(Date.now()), 'Gold macro bias · ' + b.bias,
+    const text = ['REX ANALYZER · ' + ist(Date.now()), 'Gold macro bias · ' + b.bias,
       'Structure · ' + b.structure, 'Key levels\n' + (b.levels || 'Unavailable'), 'Next news · ' + b.news,
       'Bullish trigger · ' + (b.bullTrigger || '—'), 'Bullish invalidation · ' + (b.bullInvalid || '—'),
       'Bearish trigger · ' + (b.bearTrigger || '—'), 'Bearish invalidation · ' + (b.bearInvalid || '—')].join('\n');
