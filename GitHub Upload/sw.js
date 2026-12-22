@@ -1,4 +1,4 @@
-const CACHE = 'session-desk-shell-rex-v2';
+const CACHE = 'session-desk-shell-rex-v3';
 const SHELL = ['/', '/gold.js', '/gold.css', '/theme.js', '/theme.css', '/desk.js', '/desk.css',
   '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 self.addEventListener('install', event => {
