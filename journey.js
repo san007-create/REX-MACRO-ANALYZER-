@@ -185,7 +185,7 @@
     const search = make('input'); search.type = 'search'; search.placeholder = 'Search posts';
     search.setAttribute('aria-label','Search trading posts'); search.value = postQuery;
     const kind = make('select'); kind.setAttribute('aria-label','Post type');
-    ['All','Post','Reel'].forEach(value => {
+    ['All','Post','Reel','Highlight'].forEach(value => {
       const option = make('option','',value); option.value = value; kind.append(option);
     });
     kind.value = postKind;
@@ -226,7 +226,7 @@
         }
         card.append(make('small','journeyPostMeta',p.kind.toUpperCase()+' · '+(p.date || 'Instagram')),
           make('h3','',p.title),make('p','journeyPostCaption',p.caption || ''));
-        const link = make('a','',p.kind === 'reel' ? 'Watch on Instagram ↗' : 'View original ↗');
+        const link = make('a','',p.kind === 'reel' ? 'Watch on Instagram ↗' : p.kind === 'highlight' ? 'Open highlight on Instagram ↗' : 'View original ↗');
         link.href = p.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link);
         grid.append(card);
       });
