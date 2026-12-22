@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151b25">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script src="theme.js"></script>
 <title>REX ANALYZER · Trading checks</title>
 <link rel="stylesheet" href="gold.css">
@@ -210,10 +210,10 @@ renderSessions();renderChecks();$('notes').value=notes[key()]||'';calculate();lo
 </script>
 <script src="gold.js"></script>
 <script src="desk.js"></script>
-<script src="journey.js"></script>
+<script src="journey.js?v=7"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
 </script>
 </body></html>

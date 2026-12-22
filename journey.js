@@ -166,17 +166,17 @@
     content.append(panel);
     if (!postData) {
       panel.append(make('p','deskNotice','Loading posts…'));
-      if (!postLoad) postLoad = fetch('./journey-posts.json').then(r => {
-        if (!r.ok) throw Error('Posts could not be loaded');
+      if (!postLoad) postLoad = fetch(new URL('journey-posts.json?v=7', document.baseURI)).then(r => {
+        if (!r.ok) throw Error('HTTP '+r.status);
         return r.json();
       }).then(data => {
         if (!Array.isArray(data)) throw Error('Invalid posts');
         postData = data;
         if (view === 'Posts') render();
-      }).catch(() => {
+      }).catch(error => {
         postLoad = null;
         if (view !== 'Posts') return;
-        panel.replaceChildren(make('h2','','Trading posts'),make('p','deskNotice','Posts could not be loaded.'));
+        panel.replaceChildren(make('h2','','Trading posts'),make('p','deskNotice','Posts could not be loaded. '+error.message));
         const retry = make('button','','Retry'); retry.onclick = () => render(); panel.append(retry);
       });
       return;

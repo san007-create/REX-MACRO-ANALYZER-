@@ -1,6 +1,7 @@
-const CACHE = 'session-desk-shell-rex-v6';
-const SHELL = ['/', '/gold.js', '/gold.css', '/theme.js', '/theme.css', '/desk.js', '/desk.css', '/journey.js', '/journey.css',
-  '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+const CACHE = 'session-desk-shell-rex-v7';
+const SHELL = ['./', 'gold.js', 'gold.css', 'theme.js', 'theme.css', 'desk.js', 'desk.css', 'journey.js', 'journey.css',
+  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
+  .map(file => new URL(file,self.registration.scope).pathname);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
