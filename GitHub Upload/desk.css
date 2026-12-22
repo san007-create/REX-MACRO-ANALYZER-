@@ -1,0 +1,67 @@
+.deskTabs { position: sticky; top: 0; z-index: 10; }
+.deskTabs [aria-selected="true"] {
+  color: var(--text-primary);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+}
+.deskPage { display: grid; gap: var(--gap-grid); min-width: 0; }
+.deskPage[hidden] { display: none !important; }
+.deskPage .goldWrap { margin-bottom: 0; }
+.deskPage .journalPanel { margin-top: 0; }
+.deskToolbar, .deskLine {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.deskToolbar { margin: 0 0 14px; }
+.deskPill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--bg-muted); color: var(--text-secondary);
+}
+.deskPill.live { background: var(--status-live-bg); color: var(--status-live-text); }
+.deskPill.cached { background: var(--bg-muted); color: var(--text-secondary); }
+.deskPill.error { background: var(--status-err-bg); color: var(--status-err-text); }
+body button.deskPill.error { background: var(--status-err-bg) !important; color: var(--status-err-text); padding: 4px 9px; border: 0; }
+.deskClockGrid, .deskQuoteGrid, .deskThree {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.deskClockGrid { margin: 0 0 16px; }
+.deskClockGrid > div, .deskQuote, .deskBox {
+  background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); padding: 12px;
+}
+.deskClockGrid b, .deskQuote b { display: block; font-variant-numeric: tabular-nums; }
+.deskQuoteGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.deskQuote small, .deskClockGrid small { display: block; }
+.deskQuote b { font-size: 20px; overflow-wrap: anywhere; }
+.deskChart { width: 100%; height: 320px; margin: 10px 0; }
+.deskActions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.deskActions select { width: auto; }
+.deskPrimary { border: 1px solid var(--text-accent) !important; background: var(--text-accent) !important; color: white !important; }
+.deskStructure { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+.deskStructure button { width: auto; font-size: 12px; border-radius: 999px; }
+.deskStructure button[data-state="Bullish BOS"] { background: var(--status-live-bg) !important; color: var(--status-live-text); }
+.deskStructure button[data-state="Bearish BOS"] { background: var(--status-err-bg) !important; color: var(--status-err-text); }
+.deskTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.deskTable th, .deskTable td { padding: 9px 6px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+.deskTable th { color: var(--text-muted); }
+.deskNotice { color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+.deskSection { display: grid; gap: 12px; }
+.deskPlan { border-left: 3px solid var(--text-accent); margin-top: 10px; }
+.deskPlan p { white-space: pre-wrap; }
+@media (max-width: 850px) {
+  .deskQuoteGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .deskClockGrid, .deskThree { grid-template-columns: 1fr; }
+  .deskChart { height: 250px; }
+  main { padding: 12px 10px 32px; }
+  .panel, .goldWrap > section:first-child { padding: 14px; }
+  .deskTabs { margin-left: -2px; margin-right: -2px; }
+  .deskTabs a { padding: 7px 9px; }
+  .goldGrid, .deskQuoteGrid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .deskToolbar .deskActions { width: 100%; }
+  .deskToolbar button { flex: 1; }
+  .fields, .outputs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

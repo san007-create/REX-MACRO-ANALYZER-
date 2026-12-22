@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151b25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="theme.js"></script>
+<title>Session Desk · Trading checks</title>
+<link rel="stylesheet" href="gold.css">
+<style>
+:root{color-scheme:dark;--bg:#0c1119;--panel:#141d29;--line:#293546;--text:#e8eef7;--muted:#97a8bd;--accent:#52dfbd;--amber:#f1ba67}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:1450px;margin:auto;padding:28px 32px 48px}header,.row,.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:25px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-.04em}h2{font-size:20px;letter-spacing:-.025em}h3{font-size:15px}.muted,small{color:var(--muted)}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:8px;background:#101823;color:var(--text);padding:9px 12px}button{cursor:pointer}button:hover,button.active{border-color:var(--accent);color:var(--accent)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.clock{font-variant-numeric:tabular-nums;text-align:right}.sessions,.metrics,.layout,.fields,.outputs{display:grid;gap:14px}.sessions{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.session,.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:14px}.session{padding:16px;text-align:left;color:var(--text);display:block}.session strong{display:block;font-size:19px;margin:4px 0}.session.active{background:#132923;border-color:var(--accent)}.tag{font-size:11px;border:1px solid var(--line);padding:3px 8px;border-radius:20px;color:var(--muted)}.panel{padding:20px;min-width:0}.sectionhead{margin-bottom:15px;flex-wrap:wrap}.layout{grid-template-columns:1.15fr 1fr;align-items:start}.stack{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,1fr);gap:8px}.metric{padding:12px;background:#101823;border-radius:10px}.metric b{font-size:22px;display:block;font-variant-numeric:tabular-nums}.metric small{font-size:12px;display:block}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label.field{display:grid;gap:4px;color:var(--muted);font-size:12px}input,select{width:100%;min-width:0}input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);flex:none}.check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.check:last-child{border:0}.check:has(input:checked){color:var(--accent)}.note{font-size:13px;color:var(--muted);margin-top:12px}.outputs{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}.callout{border-left:3px solid var(--amber);padding:10px 12px;background:#282319;border-radius:5px;margin:12px 0;font-size:13px}.sources{display:flex;gap:8px 15px;flex-wrap:wrap;font-size:13px;margin-top:12px}.divider{border-top:1px solid var(--line);margin:16px 0}.status{color:var(--accent);font-size:12px}.bad{color:var(--amber)}footer{margin-top:20px;font-size:12px;color:var(--muted)}@media(max-width:850px){main{padding:18px}.layout{grid-template-columns:1fr}}@media(max-width:520px){.sessions{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.clock{font-size:12px}}
+</style>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body><main>
+<header><div><div class="eyebrow">Trading workspace</div><h1>Session Desk</h1><p class="muted">Your pre-trade briefing</p></div><div class="headerTools"><div class="clock"><div id="localDate" class="muted"></div><strong id="localTime"></strong></div><label class="themeControl">Appearance<select id="themeMode" aria-label="Dashboard appearance"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Auto · IST</option></select></label></div></header>
+<nav class="deskNav" aria-label="Dashboard sections"><a href="#goldOverview">Gold</a><a href="#sessions">Sessions</a><a href="#calendarPanel">Calendar</a><a href="#macroPanel">Macro</a><a href="#fedPanel">Fed</a><a href="#communityPanel">Community</a><a href="#riskPanel">Risk</a><a href="#tradeJournal">Journal</a></nav>
+<div id="fileNotice" class="callout" hidden>For automatic macro and calendar updates, open Start Dashboard.cmd from the dashboard folder and use the address shown in its window.</div>
+<div id="goldOverview"></div>
+<div class="eyebrow" style="margin-bottom:9px">01 / Choose your session</div>
+<section class="sessions" id="sessions"></section>
+<section class="panel" style="margin-bottom:18px">
+<div class="sectionhead"><div><div class="eyebrow">New York activity</div><h2>Evening watch window</h2></div><span class="tag" id="windowStatus"></span></div>
+<div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+<label class="field">Window time zone<select id="watchZone"></select></label>
+<label class="field">Start<input type="time" id="watchStart" value="19:00"></label>
+<label class="field">End<input type="time" id="watchEnd" value="22:00"></label>
+</div>
+<p class="note" id="openTime"></p>
+<p class="note">New York activity and the London overlap can bring higher liquidity. Actual volume depends on the instrument and day. The NYSE core open is 09:30 New York time; the watch window is your own reminder.</p>
+</section>
+<section class="panel" id="calendarPanel" style="margin-bottom:18px">
+<div class="sectionhead"><div><div class="eyebrow">Economic events</div><h2>Weekly calendar</h2></div><div class="row"><select id="week" aria-label="Calendar week"><option value="thisweek">This week</option><option value="nextweek">Next week</option></select><select id="impact" aria-label="Event impact"><option value="High">High impact</option><option value="all">All impacts</option><option value="Medium">Medium impact</option></select></div></div>
+<p class="status" id="calendarStatus" role="status">Loading calendar…</p>
+<div id="calendarEvents" style="max-height:300px;overflow:auto;margin-top:10px"></div>
+<div class="sources"><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory calendar ↗</a><a href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">Investing.com calendar ↗</a></div>
+</section>
+<div class="layout">
+<div class="stack">
+<section class="panel" id="macroPanel"><div class="sectionhead"><div><div class="eyebrow">02 / Market context</div><h2>US macro dashboard</h2></div><button id="refresh">Refresh data</button></div>
+<div id="feedStatus" class="status" role="status">Loading public data…</div>
+<div class="metrics" id="metrics" style="margin-top:12px"></div>
+<div class="divider"></div><h3>Macro interpretation</h3><p id="interpret" class="note">Waiting for data.</p>
+<p class="note">Monthly inflation is year over year from the price index. Market series may lag. These indicators do not predict price direction.</p>
+<div class="sources"><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED data ↗</a><a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener">BLS release calendar ↗</a><a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">BEA calendar ↗</a></div></section>
+<section class="panel" id="fedPanel"><div class="eyebrow">03 / Central bank</div><h2>Federal Reserve view</h2>
+<div class="callout" id="fedView">Rate range loads from FRED. Read the latest FOMC statement for the official outlook.</div>
+<div id="fedStatement"></div>
+<p class="muted">The Fed weighs inflation and employment. Check the statement and projections for the latest policy language and expected path.</p>
+<div class="divider"></div>
+<h3>CME FedWatch</h3>
+<p class="note">View market implied probabilities for upcoming Fed rate decisions, based on Fed Funds futures.</p>
+<div class="sources"><button id="showFedWatch" aria-expanded="false">Show FedWatch tool</button><a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool" target="_blank" rel="noopener">Open CME FedWatch ↗</a></div>
+<div id="fedWatchEmbed" hidden style="margin-top:12px"></div>
+<p class="note">CME provides the tool and its data. If the embedded view is unavailable, use the CME link above.</p>
+<div class="sources"><a href="https://www.federalreserve.gov/newsevents/pressreleases.htm" target="_blank" rel="noopener">Latest Fed releases ↗</a><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">FOMC calendar & statements ↗</a><a href="https://www.cmegroup.com/market-data/market-data-api/fedwatch-api.html" target="_blank" rel="noopener">FedWatch data API ↗</a></div></section>
+<section class="panel"><div class="eyebrow">04 / Before entry</div><div class="sectionhead"><h2 id="checkTitle">Session checklist</h2><span class="tag" id="progress"></span></div><div id="checks"></div><button id="resetChecks" style="margin-top:12px">Reset session checks</button></section>
+</div>
+<div class="stack">
+<section class="panel" id="communityPanel"><div class="eyebrow">Community sentiment</div><h2>XAU/USD community bias</h2>
+<p class="note">Record views from your Discord community. Entries stay on this device. The summary reflects only the views you enter.</p>
+<div class="fields" style="margin-top:12px">
+<label class="field">Bias<select id="communityBias"><option>Bullish</option><option>Bearish</option><option>Neutral</option></select></label>
+<label class="field">Source or channel<input id="communitySource" placeholder="e.g. gold analysis"></label>
+<label class="field">View time<input id="communityTime" type="datetime-local"></label>
+</div>
+<label class="field" style="margin-top:10px">Reason or key levels<textarea id="communityReason" rows="3" placeholder="Paste the view or summarize the reasoning" style="background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit"></textarea></label>
+<button id="addCommunity" style="margin-top:10px">Add community view</button>
+<p id="communityMessage" class="note" role="status"></p>
+<div class="divider"></div><h3>Recorded sentiment</h3>
+<div class="metrics" id="communitySummary" style="margin-top:10px"></div>
+<p class="note">Counts use the last 24 hours. Multiple entries from the same person can affect the result.</p>
+<div id="communityViews"></div>
+<div class="sources"><a href="https://discord.com/app" target="_blank" rel="noopener">Open Discord ↗</a></div>
+</section>
+<section class="panel" id="riskPanel"><div class="eyebrow">05 / Account protection</div><h2>Risk & target planner</h2><p class="note" style="margin:4px 0 13px">Enter your own limits in account currency. Values are saved on this device.</p>
+<div class="fields" id="accountFields">
+<label class="field">Account balance<input id="balance" type="number" min="0" step="any" value="10000"></label>
+<label class="field">Currency<select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>AUD</option></select></label>
+<label class="field">Risk per trade (%)<input id="risk" type="number" min="0" max="100" step="any" value="0.5"></label>
+<label class="field">Daily loss limit (%)<input id="daily" type="number" min="0" max="100" step="any" value="2"></label>
+<label class="field">Loss used today (amount)<input id="used" type="number" min="0" step="any" value="0"></label>
+<label class="field">Reward : risk ratio<input id="rr" type="number" min="0" step="any" value="2"></label>
+</div>
+<div class="outputs" id="accountOut"></div><div id="riskAlert" class="callout" hidden></div>
+<div class="divider"></div><h3>Position sizing</h3><p class="note" style="margin:4px 0 10px">Use your broker’s price units and value per price unit for one unit or lot.</p>
+<div class="fields">
+<label class="field">Entry price<input id="entry" type="number" step="any" placeholder="e.g. 2500"></label>
+<label class="field">Stop price<input id="stop" type="number" step="any" placeholder="e.g. 2490"></label>
+<label class="field">Value per price unit / lot<input id="value" type="number" min="0" step="any" placeholder="In account currency"></label>
+<label class="field">Size increment<input id="step" type="number" min="0" step="any" value="0.01"></label>
+<label class="field">Cost per unit / lot<input id="cost" type="number" min="0" step="any" value="0"></label>
+</div>
+<div class="outputs" id="positionOut"></div><p class="note">Size is rounded down. Target uses price distance and reward ratio; fees are included in estimated risk only. Slippage and gaps can exceed the stop loss.</p>
+</section>
+<section class="panel"><div class="eyebrow">06 / Trade plan</div><h2>Session notes</h2><textarea id="notes" placeholder="Bias, key levels, event times, invalidation…" style="width:100%;min-height:125px;margin-top:10px;background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit"></textarea><p class="note">Notes are saved locally for each session and date.</p></section>
+</div></div>
+<footer>Planning tool only. No orders are placed. Session hours are reference windows in each market’s local time; holidays and daylight saving can affect trading.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+if(location.protocol==='file:')$('fileNotice').hidden=false;
+let communityViews=[];
+try{const stored=JSON.parse(localStorage.getItem('sd-community')||'[]');if(Array.isArray(stored))communityViews=stored}catch{}
+function localInputTime(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+$('communityTime').value=localInputTime();
+function renderCommunity(){
+ const now=Date.now(),recent=communityViews.filter(v=>{const t=new Date(v.time).getTime();return t<=now&&t>=now-86400000});
+ $('communitySummary').replaceChildren();
+ ['Bullish','Bearish','Neutral'].forEach(b=>{const card=document.createElement('div');card.className='metric';const label=document.createElement('small');label.textContent=b;const count=document.createElement('b');count.textContent=recent.filter(v=>v.bias===b).length;count.style.color=b==='Bullish'?'var(--accent)':b==='Bearish'?'var(--amber)':'var(--text)';card.append(label,count);$('communitySummary').append(card)});
+ const host=$('communityViews');host.replaceChildren();
+ [...communityViews].sort((a,b)=>new Date(b.time)-new Date(a.time)).forEach(v=>{
+ const row=document.createElement('div');row.style.cssText='border-top:1px solid var(--line);padding:12px 0;margin-top:8px';
+ const title=document.createElement('strong');title.textContent=v.bias+' · '+(v.source||'Discord');const time=document.createElement('small');time.textContent=new Date(v.time).toLocaleString();time.style.display='block';const reason=document.createElement('p');reason.textContent=v.reason;reason.style.whiteSpace='pre-wrap';const del=document.createElement('button');del.textContent='Remove';del.style.cssText='margin-top:6px;padding:4px 9px;font-size:12px';del.onclick=()=>{communityViews=communityViews.filter(x=>x.id!==v.id);saveCommunity();renderCommunity()};row.append(title,time,reason,del);host.append(row)
+ });
+}
+function saveCommunity(){localStorage.setItem('sd-community',JSON.stringify(communityViews))}
+$('addCommunity').onclick=()=>{const time=$('communityTime').value,reason=$('communityReason').value.trim();if(!time||!Number.isFinite(new Date(time).getTime())||new Date(time).getTime()>Date.now()+60000||!reason){$('communityMessage').textContent='Enter a past or current time and a reason for the view.';return}communityViews.push({id:Date.now()+'-'+Math.random(),bias:$('communityBias').value,source:$('communitySource').value.trim(),time,reason});saveCommunity();$('communityReason').value='';$('communityTime').value=localInputTime();$('communityMessage').textContent='View saved.';renderCommunity()};
+renderCommunity();setInterval(renderCommunity,60000);
+$('showFedWatch').onclick=()=>{const box=$('fedWatchEmbed'),show=box.hidden;box.hidden=!show;$('showFedWatch').textContent=show?'Hide FedWatch tool':'Show FedWatch tool';$('showFedWatch').setAttribute('aria-expanded',String(show));if(show&&!box.firstChild){const frame=document.createElement('iframe');frame.title='CME FedWatch tool';frame.src='https://cmegroup-tools.quikstrike.net/User/QuikStrikeTools.aspx?viewitemid=IntegratedFedWatchTool';frame.style.cssText='width:100%;height:850px;border:1px solid var(--line);border-radius:8px;background:white';frame.referrerPolicy='strict-origin-when-cross-origin';box.append(frame)}};
+const deviceZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const zoneList=[...new Set([deviceZone,'Asia/Kolkata','Asia/Dubai','Asia/Singapore','Asia/Tokyo','Europe/London','Europe/Paris','America/New_York','America/Chicago','America/Los_Angeles','UTC'])];
+zoneList.forEach(z=>{const opt=document.createElement('option');opt.value=z;opt.textContent=z;$('watchZone').append(opt)});
+try{const w=JSON.parse(localStorage.getItem('sd-watch')||'{}');$('watchZone').value=w.zone&&zoneList.includes(w.zone)?w.zone:deviceZone;if(w.start)$('watchStart').value=w.start;if(w.end)$('watchEnd').value=w.end}catch{$('watchZone').value=deviceZone}
+function minutes(t){const [h,m]=t.split(':').map(Number);return h*60+m}
+function zonedParts(date,zone){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]))}
+function watchClock(){const now=new Date(),p=zonedParts(now,$('watchZone').value),m=Number(p.hour)*60+Number(p.minute),a=minutes($('watchStart').value),b=minutes($('watchEnd').value);const active=a!==b&&(a<b?m>=a&&m<b:m>=a||m<b);$('windowStatus').textContent=a===b?'Set different times':active?'Watch window active':'Outside watch window';$('windowStatus').style.color=active?'var(--accent)':'var(--muted)'}
+function nextOpen(){const now=new Date();for(let i=0;i<9;i++){const d=new Date(now.getTime()+i*86400000),p=zonedParts(d,'America/New_York');if(['Sat','Sun'].includes(p.weekday))continue;const base=Date.UTC(+p.year,+p.month-1,+p.day,9,30);let t=new Date(base);for(let j=0;j<3;j++){const q=zonedParts(t,'America/New_York');const shown=Date.UTC(+q.year,+q.month-1,+q.day,+q.hour,+q.minute);t=new Date(t.getTime()+base-shown)}if(t<=now)continue;const local=t.toLocaleString(undefined,{timeZone:$('watchZone').value,weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});$('openTime').textContent='Next weekday NYSE core open: '+local+' ('+$('watchZone').value+'). Exchange holidays may change this.';return}}
+['watchZone','watchStart','watchEnd'].forEach(id=>$(id).addEventListener('change',()=>{localStorage.setItem('sd-watch',JSON.stringify({zone:$('watchZone').value,start:$('watchStart').value,end:$('watchEnd').value}));watchClock();nextOpen();renderCalendar()}));
+let calendarData=null;
+function renderCalendar(){const host=$('calendarEvents');host.replaceChildren();if(!calendarData)return;const zone=$('watchZone').value,filter=$('impact').value;const events=calendarData.filter(e=>filter==='all'||e.impact===filter).map(e=>({...e,dt:new Date(e.date)})).filter(e=>!isNaN(e.dt)).sort((a,b)=>a.dt-b.dt);if(!events.length){host.textContent='No matching events in this feed.';return}let last='';events.forEach(e=>{const day=e.dt.toLocaleDateString(undefined,{timeZone:zone,weekday:'long',month:'short',day:'numeric'});if(day!==last){const h=document.createElement('h3');h.textContent=day;h.style.marginTop='12px';host.append(h);last=day}const row=document.createElement('div');row.className='check';const time=e.dt.toLocaleTimeString(undefined,{timeZone:zone,hour:'2-digit',minute:'2-digit'});const t=document.createElement('span');t.textContent=time;t.className='muted';t.style.minWidth='80px';const desc=document.createElement('span');desc.textContent=e.country+' · '+e.title+' · '+e.impact+(e.forecast?' | Forecast '+e.forecast:'')+(e.previous?' | Previous '+e.previous:'')+(e.actual?' | Actual '+e.actual:'');row.append(t,desc);host.append(row)})}
+async function loadCalendar(){calendarData=null;$('calendarEvents').replaceChildren();$('calendarStatus').textContent='Loading calendar…';try{const r=await fetch('/api/calendar?week='+$('week').value);const d=await r.json();if(!r.ok||d.error)throw Error();calendarData=d.events||[];$('calendarStatus').textContent='Forex Factory feed · '+$('watchZone').value+' · fetched '+new Date(d.fetchedAt).toLocaleString();renderCalendar()}catch{$('calendarStatus').textContent='Calendar feed unavailable. Open either calendar below for the schedule.'}}
+$('week').onchange=loadCalendar;$('impact').onchange=renderCalendar;
+watchClock();nextOpen();setInterval(watchClock,1000);setInterval(nextOpen,60000);loadCalendar();setInterval(loadCalendar,60*60*1000);
+const defs=[{name:'Asian',city:'Tokyo',zone:'Asia/Tokyo',hours:'09:00–15:00',checks:['Review overnight US moves and Asian releases','Check regional central bank news','Mark previous session high and low']},{name:'London',city:'London',zone:'Europe/London',hours:'08:00–16:30',checks:['Review Asian range and European releases','Check London open liquidity and spreads','Mark Asian high and low']},{name:'New York',city:'New York',zone:'America/New_York',hours:'09:30–16:00',checks:['Review US releases and Fed speakers','Check London range and US open conditions','Check upcoming high impact events']}];
+const common=['Confirm higher timeframe bias and key levels','Define entry, stop and target before entry','Check position size and remaining daily loss budget','Confirm setup and acceptable spread'];
+let selected=0,checks={},notes={};
+try{checks=JSON.parse(localStorage.getItem('sd-checks')||'{}');notes=JSON.parse(localStorage.getItem('sd-notes')||'{}')}catch{}
+const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const key=()=>day()+'-'+selected;
+function clock(){const now=new Date();$('localDate').textContent=now.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('localTime').textContent=now.toLocaleTimeString();defs.forEach((d,i)=>{const el=$('time'+i);if(el)el.textContent=now.toLocaleTimeString('en-GB',{timeZone:d.zone,hour:'2-digit',minute:'2-digit'})})}
+function renderSessions(){ $('sessions').innerHTML=defs.map((d,i)=>'<button class="session '+(i===selected?'active':'')+'" data-session="'+i+'"><span class="tag">'+d.city+'</span><strong>'+d.name+' session</strong><small>'+d.hours+' local · <span id="time'+i+'"></span></small></button>').join('');document.querySelectorAll('[data-session]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.session);renderSessions();renderChecks();$('notes').value=notes[key()]||''});clock()}
+function renderChecks(){const list=[...defs[selected].checks,...common];$('checkTitle').textContent=defs[selected].name+' checklist';$('checks').innerHTML=list.map((s,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'" '+((checks[key()]||[]).includes(i)?'checked':'')+'><span>'+s+'</span></label>').join('');function progress(){$('progress').textContent=(checks[key()]||[]).length+' / '+list.length+' checked'}progress();$('checks').querySelectorAll('input').forEach(el=>el.onchange=()=>{let a=checks[key()]||[];const i=Number(el.dataset.i);checks[key()]=el.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);localStorage.setItem('sd-checks',JSON.stringify(checks));progress()})}
+$('resetChecks').onclick=()=>{checks[key()]=[];localStorage.setItem('sd-checks',JSON.stringify(checks));renderChecks()};
+$('notes').oninput=()=>{notes[key()]=$('notes').value;localStorage.setItem('sd-notes',JSON.stringify(notes))};
+const ids=['balance','currency','risk','daily','used','rr','entry','stop','value','step','cost'];
+try{const saved=JSON.parse(localStorage.getItem('sd-inputs')||'{}');ids.forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]})}catch{}
+const n=id=>Number($(id).value);
+function money(v){return new Intl.NumberFormat(undefined,{style:'currency',currency:$('currency').value,maximumFractionDigits:2}).format(v)}
+function tile(label,value){return '<div class="metric"><small>'+label+'</small><b>'+value+'</b></div>'}
+function calculate(){const b=n('balance'),r=n('risk'),d=n('daily'),u=n('used'),rr=n('rr');const valid=b>0&&r>=0&&r<=100&&d>=0&&d<=100&&u>=0&&rr>0;const budget=valid?Math.max(0,Math.min(b*r/100,b*d/100-u)):0;
+$('accountOut').innerHTML=valid?tile('Trade risk budget',money(budget))+tile('Daily remaining',money(Math.max(0,b*d/100-u)))+tile('Gross target at budget',money(budget*rr))+tile('Daily loss limit',money(b*d/100)):'<span class="bad">Enter valid account limits.</span>';
+$('riskAlert').hidden=valid&&budget>0;$('riskAlert').textContent=valid?'Daily risk budget exhausted or trade risk is zero.':'Enter valid account limits.';
+const e=n('entry'),s=n('stop'),v=n('value'),step=n('step'),cost=n('cost'),dist=Math.abs(e-s);
+if(!valid||!$('entry').value||!$('stop').value||!Number.isFinite(e)||!Number.isFinite(s)||dist<=0||v<=0||step<=0||cost<0){$('positionOut').innerHTML='<small>Enter entry, stop and contract value to calculate.</small>';return}
+const size=Math.floor(budget/(dist*v+cost)/step+1e-10)*step;const target=e+(e>s?1:-1)*dist*rr;
+$('positionOut').innerHTML=tile('Maximum size',Number(size.toFixed(8)).toString())+tile('Target price',Number(target.toPrecision(10)).toString())+tile('Estimated risk',money(size*(dist*v+cost)))+tile('Gross reward',money(size*dist*v*rr));}
+ids.forEach(id=>$(id).addEventListener('input',()=>{localStorage.setItem('sd-inputs',JSON.stringify(Object.fromEntries(ids.map(k=>[k,$(k).value]))));calculate()}));
+const series=[['Fed lower','DFEDTARL','%'],['Fed upper','DFEDTARU','%'],['CPI YoY','CPIAUCSL','%'],['PCE YoY','PCEPI','%'],['Unemployment','UNRATE','%'],['US 10Y yield','DGS10','%'],['Dollar index','DTWEXBGS',''],['Payrolls','PAYEMS','k']];
+async function load(refresh=false){
+  $('refresh').disabled=true;
+  $('feedStatus').textContent='● Syncing FRED observations';
+  try {
+    const res=await fetch('/api/macro'+(refresh?'?refresh=1':''));
+    if(!res.ok) throw Error();
+    const data=await res.json(), s=data.series;
+    if(!s) throw Error();
+    let count=0;
+    $('metrics').replaceChildren();
+    for(const [label,id,unit] of series){
+      const o=s[id], inflation=id==='CPIAUCSL'||id==='PCEPI', val=inflation?o?.yoy:o?.value;
+      const card=document.createElement('div');card.className='metric';
+      const name=document.createElement('small');name.textContent=label;
+      const value=document.createElement('b');value.textContent=Number.isFinite(val)?Number(val.toFixed(2))+unit:'—';
+      const status=document.createElement('span');
+      status.className='deskPill '+(Number.isFinite(val)?'cached':'error');
+      status.textContent=Number.isFinite(val)?(o.stale?'● Stale':'● Cached (Daily)'):'● Error – retry';
+      card.append(name,value,status);
+      if(o?.date){const date=document.createElement('small');date.textContent=o.date;card.append(date);}
+      if(Number.isFinite(val))count++;
+      $('metrics').append(card);
+    }
+    $('feedStatus').textContent='● '+count+' / '+series.length+' series'+(data.fetchedAt?' · synced '+new Date(data.fetchedAt).toLocaleString('en-GB',{timeZone:'Asia/Kolkata'})+' IST':' · retry when connected');
+    $('feedStatus').className='status '+(count<series.length?'bad':'');
+    window.goldMacro=s;window.deskMacroData=data;window.dispatchEvent(new CustomEvent('gold-macro',{detail:data}));
+    const msg=[];
+    if(Number.isFinite(s.PCEPI?.yoy))msg.push('PCE inflation is '+s.PCEPI.yoy+'% year over year.');
+    if(Number.isFinite(s.UNRATE?.value))msg.push('Unemployment is '+s.UNRATE.value+'%.');
+    $('interpret').textContent=msg.join(' ')||'● Error – retry the data feed.';
+    const lo=s.DFEDTARL?.value,hi=s.DFEDTARU?.value;
+    $('fedView').textContent=Number.isFinite(lo)&&Number.isFinite(hi)?
+      'Published target range '+lo+'–'+hi+'% · '+s.DFEDTARU.date:'● Error – retry the rate feed.';
+    const fed=data.fed,box=$('fedStatement');box.replaceChildren();
+    if(fed?.url&&new URL(fed.url).hostname==='www.federalreserve.gov'){
+      const a=document.createElement('a');a.href=fed.url;a.target='_blank';a.rel='noopener';a.textContent=fed.title+' ↗';box.append(a);
+      const p=document.createElement('p');p.className='note';p.textContent=[fed.date,fed.excerpt].filter(Boolean).join(' · ');box.append(p);
+    }else{box.textContent='● Error – open the official Fed releases below or retry.';box.className='note';}
+  }catch{
+    $('feedStatus').textContent='● Error – retry the local data service.';
+    $('feedStatus').className='status bad';$('interpret').textContent='● Error – data service unavailable.';
+  }finally{$('refresh').disabled=false;}
+}
+$('refresh').onclick=()=>load(true);
+renderSessions();renderChecks();$('notes').value=notes[key()]||'';calculate();load();setInterval(clock,1000);setInterval(()=>load(),15*60*1000);
+</script>
+<script src="gold.js"></script>
+<script src="desk.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+</script>
+</body></html>

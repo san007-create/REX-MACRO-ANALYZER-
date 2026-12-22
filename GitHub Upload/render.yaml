@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: session-desk
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: FRED_API_KEY
+        sync: false
+      - key: TWELVE_DATA_API_KEY
+        sync: false
