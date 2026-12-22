@@ -29,7 +29,7 @@
   intro.append(make('div','eyebrow','Trading journal'), make('h2','','My Journey'),
     make('p','muted','Explore your closed trades, review patterns and attach chart screenshots.'));
   const photo = make('img','journeyPhoto');
-  photo.src = '/icon-192.png'; photo.alt = 'Rex Analyzer profile';
+  photo.src = './icon-192.png'; photo.alt = 'Rex Analyzer profile';
   heading.append(photo, intro); shell.append(heading);
   const actions = make('div','journeyActions');
   const importButton = make('button','','Import history');
@@ -166,7 +166,7 @@
     content.append(panel);
     if (!postData) {
       panel.append(make('p','deskNotice','Loading posts…'));
-      if (!postLoad) postLoad = fetch('/journey-posts.json').then(r => {
+      if (!postLoad) postLoad = fetch('./journey-posts.json').then(r => {
         if (!r.ok) throw Error('Posts could not be loaded');
         return r.json();
       }).then(data => {
