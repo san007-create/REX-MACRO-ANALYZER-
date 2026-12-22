@@ -1,4 +1,14 @@
-# Session Desk
+# Rex Analyzer
+
+## My Journey
+
+Open **My Journey** from the navigation bar or select the Rex photo in the header. The local server loads the collected FundingPips history from `.sessiondesk/My Journey/history.json` when present.
+
+The hosted app starts without private history. On each device, use **Import history** to select your private `history.json` or a Rex Journey backup. The file is processed in the browser and saved in its local browser storage. Keep a private copy of the file. The app does not sync this data between devices.
+
+Filter by account, instrument, direction or closing date. Open a trade to add notes and a chart screenshot. Screenshots appear in the gallery. **Export private backup** saves the history, notes and screenshots together for transfer to another device. Avoid committing the backup or history to a public repository.
+
+The dashboard uses the displayed Profit column and shows commission in trade details. Closing dates follow the source display, whose time zone is unknown. Drawdown uses closed results and excludes open equity and resets. Lot units differ by instrument.
 
 ## Mobile and online hosting
 
