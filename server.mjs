@@ -14,7 +14,7 @@ const assets = new Map([
   ['index.html','text/html'], ['gold.js','text/javascript'], ['gold.css','text/css'],
   ['theme.js','text/javascript'], ['theme.css','text/css'], ['desk.js','text/javascript'], ['desk.css','text/css'],
   ['journey.js','text/javascript'], ['journey.css','text/css'],
-  ['journey-posts.json','application/json'], ['riskguard.js','text/javascript'], ['header.css','text/css'], ['header.jpg','image/jpeg'],
+  ['journey-posts.json','application/json'], ['riskguard.js','text/javascript'], ['header.css','text/css'], ['header.jpg','image/jpeg'], ['bg.js','text/javascript'], ['bg-gold.jpg','image/jpeg'], ['bg-sessions.jpg','image/jpeg'], ['bg-calendar.jpg','image/jpeg'], ['bg-macro.jpg','image/jpeg'], ['bg-fed.jpg','image/jpeg'], ['bg-community.jpg','image/jpeg'], ['bg-risk.jpg','image/jpeg'], ['bg-journal.jpg','image/jpeg'], ['bg-journey.jpg','image/jpeg'], 
   ['manifest.webmanifest','application/manifest+json'], ['sw.js','text/javascript'],
   ['icon-192.png','image/png'], ['icon-512.png','image/png'], ['apple-touch-icon.png','image/png']
 ]);

@@ -11,3 +11,7 @@ header .headerTools select { color:var(--text-primary); background:#151b25; }
 @media (max-width:600px) { header .rexBrand { min-height:340px; } }
 header .headerTools select { background:#232b39 !important; color:#fff !important; }
 header .headerTools * { color:#fff !important; }
+body { isolation:isolate; }
+#pageBg { position:fixed; inset:0; z-index:-1; background:center / cover no-repeat; transition:background-image .5s; pointer-events:none; }
+#pageBg::after { content:""; position:absolute; inset:0; background:var(--bg-surface); opacity:.25; }
+.panel, .journalPanel { opacity:.9; }

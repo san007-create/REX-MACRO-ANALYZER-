@@ -1,5 +1,5 @@
-const CACHE = 'session-desk-shell-rex-v10';
-const SHELL = ['./', 'gold.js', 'gold.css', 'theme.js', 'theme.css', 'desk.js', 'desk.css', 'journey.js', 'journey.css', 'riskguard.js', 'header.css', 'header.jpg',
+const CACHE = 'session-desk-shell-rex-v12';
+const SHELL = ['./', 'gold.js', 'gold.css', 'theme.js', 'theme.css', 'desk.js', 'desk.css', 'journey.js', 'journey.css', 'riskguard.js', 'header.css', 'header.jpg', 'bg.js', 'bg-gold.jpg', 'bg-sessions.jpg', 'bg-calendar.jpg', 'bg-macro.jpg', 'bg-fed.jpg', 'bg-community.jpg', 'bg-risk.jpg', 'bg-journal.jpg', 'bg-journey.jpg', 
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
   .map(file => new URL(file,self.registration.scope).pathname);
 self.addEventListener('install', event => {
