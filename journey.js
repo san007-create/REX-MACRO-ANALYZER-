@@ -42,7 +42,7 @@
   shell.append(subnav);
   function navigation() {
     subnav.replaceChildren();
-    ['Overview','History','Posts'].forEach(name=>{
+    ['Overview','Analytics','History','Posts'].forEach(name=>{
       const b=make('button','',name); b.setAttribute('aria-current',view===name?'page':'false');
       b.onclick=()=>{view=name;currentPage=0;render();}; subnav.append(b);
     });
@@ -159,6 +159,49 @@
     wrap.append(svg,make('p','deskNotice',points[0][0]+' → '+points.at(-1)[0]+' · Final '+signed(running)+' · Range '+usd(min)+' to '+usd(max)));
     return wrap;
   }
+  function edge(rows) {
+    const s = stats(rows);
+    return {...s, n:rows.length, mean:rows.length ? s.net/rows.length : 0,
+      avgWin:s.wins ? s.positive/s.wins : 0, avgLoss:s.losses ? s.negative/s.losses : 0};
+  }
+  function groups(rows, keyOf, order) {
+    const map = new Map();
+    rows.forEach(t => {const k = keyOf(t); if (k == null) return; if (!map.has(k)) map.set(k,[]); map.get(k).push(t);});
+    return [...map].map(([name,list]) => ({name, ...edge(list), dd:drawdown(list).max}))
+      .sort((a,b) => order ? order.indexOf(a.name)-order.indexOf(b.name) : b.net-a.net);
+  }
+  const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const holds = ['Under 5 min','5 to 30 min','30 min to 2 h','2 to 8 h','Over 8 h'];
+  const hours = ['00:00–03:59','04:00–07:59','08:00–11:59','12:00–15:59','16:00–19:59','20:00–23:59'];
+  function holdOf(t) {
+    if (t.opened == null || t.closed == null || t.closed < t.opened) return null;
+    const m = (t.closed-t.opened)/60000;
+    return holds[m < 5 ? 0 : m < 30 ? 1 : m < 120 ? 2 : m < 480 ? 3 : 4];
+  }
+  function analytics(rows) {
+    const all = edge(rows);
+    const top = section('Your edge','Based on the displayed Profit column for the trades selected above. Accounts of different sizes are added together.');
+    const cards = make('div','journeyMetrics');
+    cards.append(metric('Trades',String(all.n)), metric('Win rate',all.rate.toFixed(1)+'%'),
+      metric('Expectancy per trade',signed(all.mean),all.mean >= 0 ? 'positive' : 'negative'),
+      metric('Profit factor',all.pf == null ? '—' : all.pf.toFixed(2)),
+      metric('Average win',usd(all.avgWin)), metric('Average loss',usd(all.avgLoss)),
+      metric('Max closed drawdown',usd(drawdown(rows).max)), metric('Longest losing streak',String(drawdown(rows).longest)));
+    top.append(cards); content.append(top);
+    const breakdown = (title, list, caption) => {
+      const box = section(title,caption);
+      box.append(table(['Group','Trades','Win rate','Net','Per trade','Profit factor','Drawdown'],
+        list.map(g => [g.name + (g.n < 30 ? ' (small sample)' : ''), g.n, g.rate.toFixed(1)+'%', signed(g.net), signed(g.mean),
+          g.pf == null ? '—' : g.pf.toFixed(2), usd(g.dd)])));
+      content.append(box);
+    };
+    breakdown('By instrument', groups(rows,t => t.symbol));
+    breakdown('By direction', groups(rows,t => t.side));
+    breakdown('By holding time', groups(rows,holdOf,holds));
+    breakdown('By weekday opened', groups(rows,t => t.opened == null ? null : weekdays[new Date(t.opened).getUTCDay()],weekdays));
+    breakdown('By hour opened', groups(rows,t => t.opened == null ? null : hours[Math.floor(new Date(t.opened).getUTCHours()/4)],hours),
+      'Hours are as shown in your broker history. Its time zone is unknown, so these are not labelled as sessions.');
+  }
   let postData, postLoad, postQuery = '', postPage = 0, postKind = 'All';
   const postsPerPage = 12;
   function renderPosts() {
@@ -262,6 +305,10 @@
     const rows = trades.filter(t => (!filter.account || t.account === filter.account) &&
       (!filter.symbol || t.symbol === filter.symbol) && (!filter.side || t.side === filter.side) &&
       (!filter.from || day(t.closed) >= filter.from) && (!filter.to || day(t.closed) <= filter.to));
+    if (view === 'Analytics') {
+      if (rows.length) analytics(rows); else content.append(make('p','muted','No trades match these filters.'));
+      return;
+    }
     if (view==='History') {
       const list = section('Trade history','All imported closed trades. Select Review to see details, add notes or attach a screenshot.');
       const ordered = [...rows].sort((a,b) => (b.closed||0)-(a.closed||0));
