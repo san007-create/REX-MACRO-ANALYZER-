@@ -14,7 +14,7 @@ const assets = new Map([
   ['index.html','text/html'], ['gold.js','text/javascript'], ['gold.css','text/css'],
   ['theme.js','text/javascript'], ['theme.css','text/css'], ['desk.js','text/javascript'], ['desk.css','text/css'],
   ['journey.js','text/javascript'], ['journey.css','text/css'],
-  ['journey-posts.json','application/json'], ['riskguard.js','text/javascript'],
+  ['journey-posts.json','application/json'], ['riskguard.js','text/javascript'], ['header.css','text/css'], ['header.jpg','image/jpeg'],
   ['manifest.webmanifest','application/manifest+json'], ['sw.js','text/javascript'],
   ['icon-192.png','image/png'], ['icon-512.png','image/png'], ['apple-touch-icon.png','image/png']
 ]);
@@ -47,7 +47,7 @@ const server = http.createServer(async (req, res) => {
     const asset = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     if (!assets.has(asset)) return json(res, {error:'Not found'}, 404);
     const bytes = await fs.promises.readFile(path.join(data.root, asset));
-    res.writeHead(200, {'Content-Type':assets.get(asset)+(asset.endsWith('.png')?'':'; charset=utf-8'), 'Cache-Control':'no-cache'});
+    res.writeHead(200, {'Content-Type':assets.get(asset)+(/\.(png|jpg)$/.test(asset)?'':'; charset=utf-8'), 'Cache-Control':'no-cache'});
     res.end(bytes);
   } catch {
     if (!res.headersSent) json(res, {error:'Local service could not complete the request.'}, 500);
